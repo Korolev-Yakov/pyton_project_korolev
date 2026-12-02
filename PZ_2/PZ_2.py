@@ -1,28 +1,20 @@
 # Вариант 17.
 # Дано трехзначное число. Вывести число, полученное при прочтении исходного числа справа налево.
 
-def is_invalid_number(n: int) -> bool:
-    return n > 999 or n < 100
-
 while True:
     try:
-        number = int(input("Введите трёхзначное число: "))
-
-        if is_invalid_number(number):
-            print("Некорректный ввод! По заданию нужно ввести положительное трехзначное число! Попробуйте снова!")
-            continue
-
-        first_symbol = number // 100
-        second_symbol = number % 100 // 10
-        third_symbol = number % 10
-
-        # В Варианте 17 собираем число наоборот (единицы -> сотни, сотни -> единицы)
-        result = (third_symbol * 100
-                  + second_symbol * 10
-                  + first_symbol)
-
-        print(result)
-        break  # Завершаем цикл после успешного решения
-
+        n = int(input("Введите трехзначное число: "))
+        if 100 <= n <= 999:
+            break
+        else:
+            print("Ошибка: число должно быть от 100 до 999.")
     except ValueError:
-        print("Ошибка! Введите целочисленное число!")
+        print("Ошибка: число введено неправильно.")
+
+hundreds = n // 100
+tens = (n // 10) % 10
+units = n % 10
+
+res = units * 100 + tens * 10 + hundreds
+
+print("Полученное число:", res)
